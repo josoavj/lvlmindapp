@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:lvlmindbeta/providers/theme_notifier.dart';
 import 'package:lvlmindbeta/providers/user_notifier.dart';
