@@ -1,7 +1,7 @@
 // lib/animations/delayed_animation.dart (ou simpleDelayedAnimation.dart si c'est son nom)
 
 import 'dart:async' show Timer;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DelayedAnimation extends StatefulWidget {
   final Widget child;
