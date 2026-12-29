@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Classe pour gérer les erreurs et afficher les messages d'erreur
 class ErrorHandler {

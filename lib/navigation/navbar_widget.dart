@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart'; // Make sure this package is correctly added to your pubspec.yaml
 import 'package:lvlmindbeta/pages/home_page.dart';
 import 'package:lvlmindbeta/pages/schedule_page.dart';
@@ -57,8 +57,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
             backgroundColor:
                 Colors.transparent, // Make inner background transparent
             selectedItemColor: Colors.white,
-            unselectedItemColor:
-                Colors.white.withValues(alpha: 0.7), // Slightly dim unselected icons
+            unselectedItemColor: Colors.white
+                .withValues(alpha: 0.7), // Slightly dim unselected icons
             selectedFontSize: 12, // Adjusted font size for better fit
             unselectedFontSize: 10,
             iconSize: 25,

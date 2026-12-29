@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'theme_constants.dart';
 
 /// Classe contenant les décorateurs et styles réutilisables pour l'UI

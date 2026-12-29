@@ -1,7 +1,6 @@
-import 'dart:convert';
-import 'package:crypto/crypto.dart';
 import '../models/user_profile.dart';
 import '../utils/auth_exceptions.dart';
+import '../utils/password_hasher.dart';
 import 'local_db_service.dart';
 
 /// Service d'authentification avec gestion de base de données locale
@@ -10,17 +9,16 @@ class EnhancedAuthService {
 
   EnhancedAuthService({required LocalDbService db}) : _db = db;
 
-  /// Hacher un mot de passe avec SHA256
-  static String _hashPassword(String password) {
-    return sha256.convert(utf8.encode(password)).toString();
-  }
+  static const int _minPasswordLength = 8;
+  static final RegExp _matriculeRegExp = RegExp(r'^[0-9]{6}$');
+  static final RegExp _emailRegExp =
+      RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
 
-  /// Vérifier un mot de passe
-  static bool _verifyPassword(String password, String hash) {
-    return _hashPassword(password) == hash;
-  }
+  /// Hash factice utilisé pour égaliser le temps de réponse quand le compte
+  /// n'existe pas.
+  static final String _dummyHash = PasswordHasher.hash('dummy-password');
 
-  /// Enregistrer un nouvel utilisateur
+  /// Enregistrer un nouvel utilisateur et ouvrir sa session.
   Future<UserProfile> register({
     required String username,
     required String password,
@@ -31,55 +29,67 @@ class EnhancedAuthService {
     required String establishment,
     String avatarPath = 'assets/images/icons/avatar1.jpg',
   }) async {
-    // Vérifier si l'utilisateur existe déjà
-    if (_db.userExists(matricule)) {
-      throw AuthException(
-          'L\'utilisateur avec le matricule $matricule existe déjà');
-    }
+    final normalizedMatricule = matricule.trim();
+    final normalizedName = name.trim();
+    final normalizedEmail = email.trim().toLowerCase();
 
-    if (_db.getUserByEmail(email) != null) {
+    _validateMatricule(normalizedMatricule);
+    _validateName(normalizedName);
+    _validateEmail(normalizedEmail);
+    _validatePassword(password);
+
+    if (_db.userExists(normalizedMatricule)) {
+      throw AuthException(
+          'L\'utilisateur avec le matricule $normalizedMatricule existe déjà');
+    }
+    if (_db.getUserByEmail(normalizedEmail) != null) {
       throw AuthException('Un utilisateur avec cet email existe déjà');
     }
 
-    // Créer l'utilisateur avec le password hashé
     final user = UserProfile(
-      username: username,
-      password: _hashPassword(password), // Stocker le hash, pas le password
-      name: name,
-      email: email,
+      username: username.trim(),
+      password: PasswordHasher.hash(password),
+      name: normalizedName,
+      email: normalizedEmail,
       status: status,
-      matricule: matricule,
+      matricule: normalizedMatricule,
       establishment: establishment,
       avatarPath: avatarPath,
     );
 
-    // Sauvegarder dans la base de données
     await _db.addUser(user);
+    await _db.saveCurrentUser(user);
     return user;
   }
 
   /// Connecter un utilisateur
   Future<UserProfile?> login(String matricule, String password) async {
     try {
-      final user = _db.getUser(matricule);
+      final normalizedMatricule = matricule.trim();
+      final user = _db.getUser(normalizedMatricule);
 
       if (user == null) {
+        PasswordHasher.verify(password, _dummyHash);
         throw AuthException(AuthError.invalidCredentials);
       }
 
-      // Vérifier le mot de passe
-      if (!_verifyPassword(password, user.password)) {
+      if (!PasswordHasher.verify(password, user.password)) {
         throw AuthException(AuthError.invalidCredentials);
       }
 
-      // Sauvegarder la session
-      await _db.saveCurrentUser(user);
-      return user;
+      var loggedUser = user;
+      if (PasswordHasher.needsRehash(user.password)) {
+        // Ancien hash SHA256 : on le remplace par du PBKDF2 salé.
+        loggedUser = user.copyWith(password: PasswordHasher.hash(password));
+        await _db.updateUser(loggedUser);
+      }
+
+      await _db.saveCurrentUser(loggedUser);
+      return loggedUser;
+    } on AuthException {
+      rethrow;
     } catch (e) {
-      if (e is AuthException) {
-        rethrow;
-      }
-      throw AuthException('${AuthError.connectionError} $e');
+      throw AuthException(AuthError.connectionError);
     }
   }
 
@@ -112,9 +122,23 @@ class EnhancedAuthService {
       throw AuthException(AuthError.noUserLoggedIn);
     }
 
+    final normalizedName = name?.trim();
+    if (normalizedName != null) {
+      _validateName(normalizedName);
+    }
+
+    final normalizedEmail = email?.trim().toLowerCase();
+    if (normalizedEmail != null) {
+      _validateEmail(normalizedEmail);
+      final existingUser = _db.getUserByEmail(normalizedEmail);
+      if (existingUser != null && existingUser.matricule != user.matricule) {
+        throw AuthException('Un utilisateur avec cet email existe déjà');
+      }
+    }
+
     final updatedUser = user.copyWith(
-      name: name,
-      email: email,
+      name: normalizedName,
+      email: normalizedEmail,
       avatarPath: avatarPath,
       status: status,
     );
@@ -135,40 +159,52 @@ class EnhancedAuthService {
       throw AuthException(AuthError.noUserLoggedIn);
     }
 
-    // Vérifier l'ancien mot de passe
-    if (!_verifyPassword(oldPassword, user.password)) {
+    if (!PasswordHasher.verify(oldPassword, user.password)) {
       throw AuthException('L\'ancien mot de passe est incorrect');
     }
 
-    // Mettre à jour le mot de passe
+    _validatePassword(newPassword);
+
+    if (oldPassword == newPassword) {
+      throw AuthException(
+          'Le nouveau mot de passe doit être différent de l\'ancien');
+    }
+
     final updatedUser = user.copyWith(
-      password: _hashPassword(newPassword),
+      password: PasswordHasher.hash(newPassword),
     );
 
     await _db.updateUser(updatedUser);
     await _db.saveCurrentUser(updatedUser);
   }
 
-  /// Réinitialiser le mot de passe (pour "Mot de passe oublié")
-  Future<void> resetPassword({
-    required String email,
-    required String newPassword,
-  }) async {
-    final user = _db.getUserByEmail(email);
-
-    if (user == null) {
-      throw AuthException('Aucun utilisateur trouvé avec cet email');
-    }
-
-    final updatedUser = user.copyWith(
-      password: _hashPassword(newPassword),
-    );
-
-    await _db.updateUser(updatedUser);
-  }
-
   /// Obtenir les stats de la base de données
   Map<String, dynamic> getDbStats() {
     return _db.getDbStats();
+  }
+
+  void _validateMatricule(String matricule) {
+    if (!_matriculeRegExp.hasMatch(matricule)) {
+      throw AuthException('Le matricule doit être un nombre de 6 chiffres');
+    }
+  }
+
+  void _validateName(String name) {
+    if (name.isEmpty) {
+      throw AuthException('Le nom est requis');
+    }
+  }
+
+  void _validateEmail(String email) {
+    if (!_emailRegExp.hasMatch(email)) {
+      throw AuthException('Email invalide');
+    }
+  }
+
+  void _validatePassword(String password) {
+    if (password.length < _minPasswordLength) {
+      throw AuthException(
+          'Le mot de passe doit contenir au moins $_minPasswordLength caractères');
+    }
   }
 }

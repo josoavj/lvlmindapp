@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../models/user_profile.dart';
 import '../providers/user_notifier.dart';
@@ -13,6 +13,7 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   UserProfile? _currentUserProfile;
+  bool _isLoading = true;
 
   @override
   void initState() {
@@ -21,25 +22,49 @@ class _ProfileState extends State<Profile> {
   }
 
   Future<void> _loadUserProfile() async {
-    // Charger depuis le UserNotifier
-    if (mounted) {
-      final userNotifier = Provider.of<UserNotifier>(context, listen: false);
-      await userNotifier.loadCurrentUser();
-      if (mounted) {
-        setState(() {
-          _currentUserProfile = userNotifier.currentUser;
-        });
-      }
-    }
+    if (!mounted) return;
+    final userNotifier = Provider.of<UserNotifier>(context, listen: false);
+    await userNotifier.loadCurrentUser();
+    if (!mounted) return;
+    setState(() {
+      _currentUserProfile = userNotifier.currentUser;
+      _isLoading = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_currentUserProfile == null) {
+    if (_isLoading) {
       return Scaffold(
         appBar: _buildAppBar(Theme.of(context).colorScheme.primary,
             Theme.of(context).colorScheme.onPrimary),
         body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_currentUserProfile == null) {
+      return Scaffold(
+        appBar: _buildAppBar(Theme.of(context).colorScheme.primary,
+            Theme.of(context).colorScheme.onPrimary),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Aucun utilisateur connecté.'),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/login',
+                    (route) => false,
+                  );
+                },
+                child: const Text('Se connecter'),
+              ),
+            ],
+          ),
+        ),
       );
     }
 

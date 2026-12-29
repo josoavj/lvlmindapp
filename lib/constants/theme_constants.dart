@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Constantes de couleurs et de thème pour l'application
 class ThemeConstants {

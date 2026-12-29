@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lvlmindbeta/navigation/app_transition.dart';
 import 'package:lvlmindbeta/screens/presentation.dart';
 import 'package:lvlmindbeta/screens/registration_page.dart';

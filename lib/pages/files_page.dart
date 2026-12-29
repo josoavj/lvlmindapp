@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lvlmindbeta/models/profs.dart';
 import 'package:lvlmindbeta/models/matiere.dart';
 import '../models/screen_models/matiere_details.dart';

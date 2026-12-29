@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../matiere.dart';
 
@@ -24,7 +24,8 @@ class MatiereDetailsPage extends StatelessWidget {
         elevation: Theme.of(context).appBarTheme.elevation,
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Theme.of(context).appBarTheme.foregroundColor),
+          icon: Icon(Icons.arrow_back,
+              color: Theme.of(context).appBarTheme.foregroundColor),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -48,7 +49,10 @@ class MatiereDetailsPage extends StatelessWidget {
                     return Icon(
                       Icons.menu_book,
                       size: 150,
-                      color: Theme.of(context).iconTheme.color?.withValues(alpha: 0.6),
+                      color: Theme.of(context)
+                          .iconTheme
+                          .color
+                          ?.withValues(alpha: 0.6),
                     );
                   },
                 ),
@@ -105,7 +109,8 @@ class MatiereDetailsPage extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.check_circle_outline, size: 20, color: Colors.blueAccent),
+                      Icon(Icons.check_circle_outline,
+                          size: 20, color: Colors.blueAccent),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
