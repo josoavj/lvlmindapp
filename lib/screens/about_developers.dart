@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AboutDevelopersPage extends StatelessWidget {
@@ -8,7 +8,8 @@ class AboutDevelopersPage extends StatelessWidget {
   Future<void> _launchURL(String url) async {
     final Uri uri = Uri.parse(url);
     if (!await launchUrl(uri)) {
-      debugPrint('Impossible de lancer $url'); // Affichage dans la console de debug
+      debugPrint(
+          'Impossible de lancer $url'); // Affichage dans la console de debug
       //throw 'Impossible de lancer $url';
     }
   }
@@ -23,7 +24,8 @@ class AboutDevelopersPage extends StatelessWidget {
             fontFamily: 'Josefin',
             fontSize: 22,
             fontWeight: FontWeight.w700,
-            color: Theme.of(context).appBarTheme.titleTextStyle?.color ?? Colors.white,
+            color: Theme.of(context).appBarTheme.titleTextStyle?.color ??
+                Colors.white,
           ),
         ),
         elevation: 0,
@@ -63,7 +65,9 @@ class AboutDevelopersPage extends StatelessWidget {
               githubProfileUrl: "https://github.com/josoavj",
             ),
 
-            const SizedBox(height: 20,),
+            const SizedBox(
+              height: 20,
+            ),
 
             _buildDeveloperInfo(
               context,
@@ -89,7 +93,8 @@ class AboutDevelopersPage extends StatelessWidget {
             const SizedBox(height: 10),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.code, color: Theme.of(context).iconTheme.color),
+              leading:
+                  Icon(Icons.code, color: Theme.of(context).iconTheme.color),
               title: Text(
                 "lvlmindapp (Dépôt Principal)",
                 style: TextStyle(
@@ -98,7 +103,8 @@ class AboutDevelopersPage extends StatelessWidget {
                   color: Theme.of(context).textTheme.bodyMedium?.color,
                 ),
               ),
-              trailing: Icon(Icons.open_in_new, size: 18, color: Theme.of(context).iconTheme.color),
+              trailing: Icon(Icons.open_in_new,
+                  size: 18, color: Theme.of(context).iconTheme.color),
               onTap: () => _launchURL("https://github.com/josoavj/lvlmindapp"),
             ),
             const SizedBox(height: 30),
@@ -121,15 +127,16 @@ class AboutDevelopersPage extends StatelessWidget {
 
   // Widget auxiliaire pour afficher les informations d'un développeur
   Widget _buildDeveloperInfo(
-      BuildContext context, {
-        required String name,
-        required String role,
-        required String email,
-        required String githubUsername,
-        required String githubProfileUrl,
-      }) {
+    BuildContext context, {
+    required String name,
+    required String role,
+    required String email,
+    required String githubUsername,
+    required String githubProfileUrl,
+  }) {
     // Construction de l'URL de l'image de profil GitHub
-    final String githubAvatarUrl = 'https://github.com/$githubUsername.png?size=200';
+    final String githubAvatarUrl =
+        'https://github.com/$githubUsername.png?size=200';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +145,8 @@ class AboutDevelopersPage extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 30,
-              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+              backgroundColor:
+                  Theme.of(context).colorScheme.surfaceContainerHighest,
               child: ClipOval(
                 child: Image.network(
                   githubAvatarUrl,
@@ -150,14 +158,16 @@ class AboutDevelopersPage extends StatelessWidget {
                     return Center(
                       child: CircularProgressIndicator(
                         value: loadingProgress.expectedTotalBytes != null
-                            ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
+                            ? loadingProgress.cumulativeBytesLoaded /
+                                loadingProgress.expectedTotalBytes!
                             : null,
                         color: Theme.of(context).colorScheme.primary,
                       ),
                     );
                   },
                   errorBuilder: (context, error, stackTrace) {
-                    debugPrint('Erreur de chargement de l\'image pour $name ($githubAvatarUrl): $error');
+                    debugPrint(
+                        'Erreur de chargement de l\'image pour $name ($githubAvatarUrl): $error');
                     return Icon(
                       Icons.person,
                       size: 40,
@@ -191,11 +201,10 @@ class AboutDevelopersPage extends StatelessWidget {
                 Text(
                   email,
                   style: TextStyle(
-                    fontFamily: 'Josefin',
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).textTheme.titleLarge?.color
-                  ),
+                      fontFamily: 'Josefin',
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).textTheme.titleLarge?.color),
                 )
               ],
             ),
