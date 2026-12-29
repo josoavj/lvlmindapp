@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lvlmindbeta/screens/login_page.dart';
 import 'package:lvlmindbeta/screens/redirecting.dart';
 import 'package:simple_gradient_text/simple_gradient_text.dart';
