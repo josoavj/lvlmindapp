@@ -1,13 +1,23 @@
-import 'package:flutter/material.dart' show AppBar, BuildContext, Colors, Scaffold, State, StatefulWidget, Text, TextStyle, Widget;
+import 'package:material_ui/material_ui.dart'
+    show
+        AppBar,
+        BuildContext,
+        Colors,
+        Scaffold,
+        State,
+        StatefulWidget,
+        Text,
+        TextStyle,
+        Widget;
 
 class MatContent extends StatefulWidget {
   const MatContent({super.key});
 
   @override
-  State<MatContent> createState() =>  _MatContentState();
+  State<MatContent> createState() => _MatContentState();
 }
 
-class  _MatContentState extends State<MatContent> {
+class _MatContentState extends State<MatContent> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,9 +26,7 @@ class  _MatContentState extends State<MatContent> {
         title: const Text(
           "Courses",
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontFamily: 'Josefin'),
+              color: Colors.white, fontSize: 20, fontFamily: 'Josefin'),
         ),
       ),
     );
