@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Un ChangeNotifier pour gérer l'état du thème de l'application (clair/sombre).
@@ -8,9 +8,11 @@ class ThemeNotifier with ChangeNotifier {
   // Clé pour SharedPreferences
   static const String _themeModeKey = 'themeMode';
 
-  ThemeNotifier(this._themeMode); // Constructeur pour initialiser avec un mode de thème
+  ThemeNotifier(
+      this._themeMode); // Constructeur pour initialiser avec un mode de thème
 
-  ThemeMode get themeMode => _themeMode; // Getter pour accéder au mode de thème actuel
+  ThemeMode get themeMode =>
+      _themeMode; // Getter pour accéder au mode de thème actuel
 
   /// Initialise le ThemeNotifier en chargeant la préférence de thème depuis SharedPreferences.
   /// Si aucune préférence n'est trouvée, utilise le thème du système par défaut.
@@ -30,7 +32,8 @@ class ThemeNotifier with ChangeNotifier {
 
   /// Bascule le thème entre clair et sombre, et sauvegarde la préférence.
   void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    _themeMode =
+        _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     _saveTheme(_themeMode.index); // Sauvegarde l'index du thème
     notifyListeners(); // Notifie tous les widgets qui écoutent ce notifier
   }
