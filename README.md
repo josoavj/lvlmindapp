@@ -62,7 +62,7 @@
 
 - **🔐 Authentification Complète**
   - Inscription de nouveaux utilisateurs
-  - Connexion sécurisée avec hachage SHA256
+  - Connexion sécurisée avec hachage PBKDF2-HMAC-SHA256 salé
   - Récupération de session automatique
   - Déconnexion avec suppression des données
 
@@ -174,17 +174,9 @@ flutter run
 flutter run
 ```
 
-### Comptes de Test
+### Comptes
 
-Utilisez ces identifiants pour tester l'application:
-
-| Matricule | Mot de passe | Rôle | Établissement |
-|-----------|--------------|------|---------------|
-| 202301 | password123 | Étudiant | ISPM |
-| 202302 | password123 | Étudiant | ISPM |
-| 202303 | admin123 | Enseignant | ISPM |
-
-**Ou créez votre propre compte** via la page d'inscription!
+Aucun compte n'est pré-chargé dans l'application. Créez votre compte via la page d'inscription.
 
 ---
 
@@ -252,7 +244,6 @@ lib/
 │   ├── navbar.dart
 │   └── transition.dart
 ├── animations/               # Animations
-├── data/                     # Données statiques
 └── json/                     # Fichiers de configuration
 ```
 
@@ -321,9 +312,9 @@ Hive.box("users").put(matricule, userProfile)
 ```
 LoginPage → Validation → EnhancedAuthService.login()
     ↓
-Verification mot de passe (SHA256)
+Verification mot de passe (PBKDF2-HMAC-SHA256 salé)
     ↓
-Hive.box("session").put("currentUser", user)
+Hive.box("session").put("current_user", matricule)
     ↓
 UserNotifier.loadCurrentUser()
     ↓
@@ -370,7 +361,8 @@ flutter:
 provider: ^6.1.5          # State management
 hive: ^2.2.3              # Database local
 hive_flutter: ^1.1.0      # Hive Flutter support
-crypto: ^3.0.2            # SHA256 hashing
+crypto: ^3.0.2            # Hachage PBKDF2-HMAC-SHA256
+flutter_secure_storage: ^11.2.0  # Clé de chiffrement Hive
 ```
 
 ### UI/UX
