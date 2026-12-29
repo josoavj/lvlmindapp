@@ -7,6 +7,33 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [Unreleased]
+
+### Security
+- Remplace SHA256 par PBKDF2-HMAC-SHA256 avec sel aléatoire par utilisateur (`lib/utils/password_hasher.dart`).
+- Chiffre les boîtes Hive avec AES et garde la clé dans le coffre du téléphone (`lib/services/local_db_service.dart`, `lib/services/key_store.dart`).
+- Migre les anciennes bases en clair et les anciens hash SHA256 vers le nouveau format (`lib/services/local_db_service.dart`, `lib/services/enhanced_auth_service.dart`).
+- Supprime la réinitialisation de mot de passe sans vérification (`lib/services/enhanced_auth_service.dart`).
+- Supprime les comptes de test pré-chargés dans l'application (`lib/services/app_initialization_service.dart`).
+- La session ne stocke plus que le matricule au lieu du profil complet (`lib/services/local_db_service.dart`).
+
+### Added
+- L'inscription ouvre automatiquement la session (`lib/services/enhanced_auth_service.dart`).
+- Validation du matricule, de l'email, du nom et du mot de passe dans le service d'authentification (`lib/services/enhanced_auth_service.dart`).
+
+### Changed
+- Refuse un email déjà utilisé par un autre compte lors de la mise à jour du profil (`lib/services/enhanced_auth_service.dart`).
+- Cible iOS minimum 13.0 pour flutter_secure_storage (`ios/Runner.xcodeproj/project.pbxproj`).
+
+### Fixed
+- Le profil n'affiche plus un chargement infini quand aucun utilisateur n'est connecté (`lib/pages/profile_page.dart`).
+
+### Removed
+- Écrans de debug `hive_examples_screen.dart` et `login_page_with_hive.dart`.
+- Données de test `lib/data/user_data.dart`.
+
+---
+
 ## [1.0.0-beta.1] - 2025-11-29
 
 ### ✨ Ajouté
