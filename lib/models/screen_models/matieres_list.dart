@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../matiere.dart';
 import 'matiere_details.dart';
@@ -94,7 +94,8 @@ class MatieresListPage extends StatelessWidget {
                 ),
                 trailing: Icon(
                   Icons.arrow_forward_ios,
-                  color: Theme.of(context).iconTheme.color?.withValues(alpha: 0.7),
+                  color:
+                      Theme.of(context).iconTheme.color?.withValues(alpha: 0.7),
                   size: 18,
                 ),
               ),
