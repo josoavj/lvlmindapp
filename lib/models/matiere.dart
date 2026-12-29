@@ -1,10 +1,12 @@
 class Matiere {
   final String name; // Nom de la matière
-  final int chapterCount; // Nombre de chapitres (dérivé de la longueur de chapters)
+  final int
+      chapterCount; // Nombre de chapitres (dérivé de la longueur de chapters)
   final String professor; // Nom du professeur (NOUVEAU)
   final String image; // Chemin de l'image
   final List<String> chapters; // Liste des noms de chapitres
-  final String filterTag; // Tag pour le filtrage (ex: "Électronique", "IA", "TOP") (NOUVEAU)
+  final String
+      filterTag; // Tag pour le filtrage (ex: "Électronique", "IA", "TOP") (NOUVEAU)
 
   // Constructeur constant pour la classe
   const Matiere({
@@ -395,31 +397,65 @@ class Secteur {
 
   static List<Secteur> getFictionalSectors() {
     return const [
-      Secteur(name: "Hacking Éthique", image: 'assets/images/sectors/hacking.png'),
-      Secteur(name: "Développement Web", image: 'assets/images/sectors/web_dev.png'),
-      Secteur(name: "Réseautage", image: 'assets/images/sectors/networking.png'),
-      Secteur(name: "Trading & Finance", image: 'assets/images/sectors/trading.png'),
-      Secteur(name: "Design Graphique", image: 'assets/images/sectors/design.png'),
-      Secteur(name: "Art Digital", image: 'assets/images/sectors/digital_art.png'),
-      Secteur(name: "Peinture Traditionnelle", image: 'assets/images/sectors/painting.png'),
+      Secteur(
+          name: "Hacking Éthique", image: 'assets/images/sectors/hacking.png'),
+      Secteur(
+          name: "Développement Web",
+          image: 'assets/images/sectors/web_dev.png'),
+      Secteur(
+          name: "Réseautage", image: 'assets/images/sectors/networking.png'),
+      Secteur(
+          name: "Trading & Finance",
+          image: 'assets/images/sectors/trading.png'),
+      Secteur(
+          name: "Design Graphique", image: 'assets/images/sectors/design.png'),
+      Secteur(
+          name: "Art Digital", image: 'assets/images/sectors/digital_art.png'),
+      Secteur(
+          name: "Peinture Traditionnelle",
+          image: 'assets/images/sectors/painting.png'),
       Secteur(name: "Astrologie", image: 'assets/images/sectors/astrology.png'),
-      Secteur(name: "Intelligence Artificielle", image: 'assets/images/sectors/ai_sector.png'),
-      Secteur(name: "Développement Mobile", image: 'assets/images/sectors/mobile_sector.png'),
+      Secteur(
+          name: "Intelligence Artificielle",
+          image: 'assets/images/sectors/ai_sector.png'),
+      Secteur(
+          name: "Développement Mobile",
+          image: 'assets/images/sectors/mobile_sector.png'),
       Secteur(name: "DevOps", image: 'assets/images/sectors/devops.png'),
-      Secteur(name: "Biotechnologie", image: 'assets/images/sectors/biotech.png'),
-      Secteur(name: "Marketing Digital", image: 'assets/images/sectors/digital_marketing.png'),
+      Secteur(
+          name: "Biotechnologie", image: 'assets/images/sectors/biotech.png'),
+      Secteur(
+          name: "Marketing Digital",
+          image: 'assets/images/sectors/digital_marketing.png'),
       Secteur(name: "Robotique", image: 'assets/images/sectors/robotics.png'),
-      Secteur(name: "Science des Données", image: 'assets/images/sectors/data_science.png'),
-      Secteur(name: "Réalité Virtuelle (VR)", image: 'assets/images/sectors/hacking.png'),
-      Secteur(name: "Cybersécurité Avancée", image: 'assets/images/sectors/cybersecurity.png'),
-      Secteur(name: "Gestion des Produits", image: 'assets/images/sectors/project_management.png'),
+      Secteur(
+          name: "Science des Données",
+          image: 'assets/images/sectors/data_science.png'),
+      Secteur(
+          name: "Réalité Virtuelle (VR)",
+          image: 'assets/images/sectors/hacking.png'),
+      Secteur(
+          name: "Cybersécurité Avancée",
+          image: 'assets/images/sectors/cybersecurity.png'),
+      Secteur(
+          name: "Gestion des Produits",
+          image: 'assets/images/sectors/project_management.png'),
       Secteur(name: "Biomédical", image: 'assets/images/sectors/biotech.png'),
-      Secteur(name: "Écologie et Environnement", image: 'assets/images/sectors/digital_art.png'),
-      Secteur(name: "Finance Durable", image: 'assets/images/sectors/trading.png'),
-      Secteur(name: "Éducation en Ligne", image: 'assets/images/sectors/design.png'),
+      Secteur(
+          name: "Écologie et Environnement",
+          image: 'assets/images/sectors/digital_art.png'),
+      Secteur(
+          name: "Finance Durable", image: 'assets/images/sectors/trading.png'),
+      Secteur(
+          name: "Éducation en Ligne",
+          image: 'assets/images/sectors/design.png'),
       Secteur(name: "Jeux Vidéo", image: 'assets/images/sectors/gaming.png'),
-      Secteur(name: "Modélisation 3D", image: 'assets/images/sectors/digital_art.png'),
-      Secteur(name: "Agriculture de Précision", image: 'assets/images/sectors/robotics.png'),
+      Secteur(
+          name: "Modélisation 3D",
+          image: 'assets/images/sectors/digital_art.png'),
+      Secteur(
+          name: "Agriculture de Précision",
+          image: 'assets/images/sectors/robotics.png'),
     ];
   }
 }
