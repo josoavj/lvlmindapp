@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfProfile extends StatefulWidget {
   const ProfProfile({super.key});
@@ -10,15 +10,13 @@ class ProfProfile extends StatefulWidget {
 class _ProfProfileState extends State<ProfProfile> {
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       appBar: AppBar(
         title: const Text(
-               "About (Professor)", 
-               style: TextStyle(
-                     fontFamily: 'Josefin', 
-                     height: 20, 
-                     color: Colors.white
-        ),),
+          "About (Professor)",
+          style:
+              TextStyle(fontFamily: 'Josefin', height: 20, color: Colors.white),
+        ),
         centerTitle: true,
         backgroundColor: Colors.blueAccent,
       ),
