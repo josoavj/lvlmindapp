@@ -272,7 +272,7 @@ class _SettingsPageState extends State<SettingsPage> {
             onTap: () {
               // Rediriger vers la page de l'application sur le store (exemple Android)
               _launchURL(
-                  'market://details?id=com.lvlmind.beta'); // Remplacez par votre ID de package
+                  'market://details?id=com.lvlmind.app');
             },
           ),
         ],

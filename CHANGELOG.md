@@ -10,6 +10,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## [Unreleased]
 
 ### Security
+- Signe les builds release Android avec une clé dédiée lue dans `android/key.properties` ; le build release échoue sans cette configuration au lieu d'utiliser la clé de debug (`android/app/build.gradle`, `android/key.properties.example`).
+- Déclare la permission `INTERNET` et des `<queries>` limitées à `tel`, `mailto`, `https` et `market` dans le manifest Android (`android/app/src/main/AndroidManifest.xml`).
 - Remplace SHA256 par PBKDF2-HMAC-SHA256 avec sel aléatoire par utilisateur (`lib/utils/password_hasher.dart`).
 - Chiffre les boîtes Hive avec AES et garde la clé dans le coffre du téléphone (`lib/services/local_db_service.dart`, `lib/services/key_store.dart`).
 - Migre les anciennes bases en clair et les anciens hash SHA256 vers le nouveau format (`lib/services/local_db_service.dart`, `lib/services/enhanced_auth_service.dart`).
@@ -18,10 +20,23 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - La session ne stocke plus que le matricule au lieu du profil complet (`lib/services/local_db_service.dart`).
 
 ### Added
+- Podfile iOS avec cible minimum 13.0 (`ios/Podfile`).
+- Modèle `android/key.properties.example` pour la signature release Android.
 - L'inscription ouvre automatiquement la session (`lib/services/enhanced_auth_service.dart`).
 - Validation du matricule, de l'email, du nom et du mot de passe dans le service d'authentification (`lib/services/enhanced_auth_service.dart`).
 
 ### Changed
+- Build Android migré vers le Kotlin intégré d'AGP : plugin Kotlin retiré de `android/settings.gradle` et `android/app/build.gradle`, option `android.builtInKotlin=true` forcée dans `android/gradle.properties` pour que le migrator Flutter ne remette pas `false` ; supprime l'avertissement Flutter sur le plugin Kotlin.
+- Identifiant de l'application passé de `com.example.lvlmindbeta` à `com.lvlmind.app` sur Android et iOS ; nom affiché `LevelMind` (`android/app/build.gradle`, `android/app/src/main/AndroidManifest.xml`, `ios/Runner/Info.plist`, `ios/Runner.xcodeproj/project.pbxproj`).
+- `MainActivity.kt` déplacé dans le paquet `com.lvlmind.app` (`android/app/src/main/kotlin/com/lvlmind/app/MainActivity.kt`).
+- Lien Play Store mis à jour vers `com.lvlmind.app` (`lib/screens/settings.dart`).
+- Ajout de `LSApplicationQueriesSchemes` (`tel`, `mailto`) dans `ios/Runner/Info.plist`.
+- `ios/Flutter/AppFrameworkInfo.plist` aligné sur iOS 13.0.
+- `.gitignore` n'ignore plus `/ios/` pour suivre le Podfile.
+- Retrait de la commande `sign` de `script/release.sh` ; la signature passe par Gradle.
+- Mémoire Gradle portée à 4 Gio (`android/gradle.properties`) pour éviter le manque de mémoire de Jetifier (`JetifyTransform`) pendant le build.
+- Mise à jour des plugins Android : AGP 9.3.1 et Kotlin 2.4.20 (`android/settings.gradle`), versions recommandées par Flutter 3.50.
+- Migration du build Android vers le bloc `plugins` déclaratif (`android/settings.gradle`, `android/build.gradle`, `android/app/build.gradle`) avec AGP 9.1.1, Kotlin 2.4.10 et Gradle 9.5.0 (`android/gradle/wrapper/gradle-wrapper.properties`), requis par Flutter 3.50.
 - Refuse un email déjà utilisé par un autre compte lors de la mise à jour du profil (`lib/services/enhanced_auth_service.dart`).
 - Cible iOS minimum 13.0 pour flutter_secure_storage (`ios/Runner.xcodeproj/project.pbxproj`).
 
@@ -29,6 +44,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Le profil n'affiche plus un chargement infini quand aucun utilisateur n'est connecté (`lib/pages/profile_page.dart`).
 
 ### Removed
+- Fichier inutilisé `android/app/src/main/java/io/flutter/app/FlutterMultiDexApplication.java` (le manifeste utilise `android.app.Application`).
 - Écrans de debug `hive_examples_screen.dart` et `login_page_with_hive.dart`.
 - Données de test `lib/data/user_data.dart`.
 

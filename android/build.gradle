@@ -1,18 +1,5 @@
 // android/build.gradle (fichier au niveau du projet)
 
-buildscript {
-    ext.kotlin_version = '1.7.10' // Vous pourriez envisager de mettre à jour Kotlin aussi, mais ce n'est pas la cause de l'erreur actuelle
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.4.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-
 allprojects {
     repositories {
         google()
