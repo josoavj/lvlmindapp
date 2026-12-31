@@ -26,6 +26,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Validation du matricule, de l'email, du nom et du mot de passe dans le service d'authentification (`lib/services/enhanced_auth_service.dart`).
 
 ### Changed
+- Build Android migré vers le Kotlin intégré d'AGP : plugin Kotlin retiré de `android/settings.gradle` et `android/app/build.gradle`, option `android.builtInKotlin=true` forcée dans `android/gradle.properties` pour que le migrator Flutter ne remette pas `false` ; supprime l'avertissement Flutter sur le plugin Kotlin.
 - Identifiant de l'application passé de `com.example.lvlmindbeta` à `com.lvlmind.app` sur Android et iOS ; nom affiché `LevelMind` (`android/app/build.gradle`, `android/app/src/main/AndroidManifest.xml`, `ios/Runner/Info.plist`, `ios/Runner.xcodeproj/project.pbxproj`).
 - `MainActivity.kt` déplacé dans le paquet `com.lvlmind.app` (`android/app/src/main/kotlin/com/lvlmind/app/MainActivity.kt`).
 - Lien Play Store mis à jour vers `com.lvlmind.app` (`lib/screens/settings.dart`).
