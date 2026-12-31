@@ -33,6 +33,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `ios/Flutter/AppFrameworkInfo.plist` aligné sur iOS 13.0.
 - `.gitignore` n'ignore plus `/ios/` pour suivre le Podfile.
 - Retrait de la commande `sign` de `script/release.sh` ; la signature passe par Gradle.
+- Mémoire Gradle portée à 4 Gio (`android/gradle.properties`) pour éviter le manque de mémoire de Jetifier (`JetifyTransform`) pendant le build.
+- Mise à jour des plugins Android : AGP 9.3.1 et Kotlin 2.4.20 (`android/settings.gradle`), versions recommandées par Flutter 3.50.
 - Migration du build Android vers le bloc `plugins` déclaratif (`android/settings.gradle`, `android/build.gradle`, `android/app/build.gradle`) avec AGP 9.1.1, Kotlin 2.4.10 et Gradle 9.5.0 (`android/gradle/wrapper/gradle-wrapper.properties`), requis par Flutter 3.50.
 - Refuse un email déjà utilisé par un autre compte lors de la mise à jour du profil (`lib/services/enhanced_auth_service.dart`).
 - Cible iOS minimum 13.0 pour flutter_secure_storage (`ios/Runner.xcodeproj/project.pbxproj`).
