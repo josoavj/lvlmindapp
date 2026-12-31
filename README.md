@@ -461,20 +461,28 @@ MAJEURE.MINEURE.CORRECTIF+METADATA
 ### Déploiement sur Google Play
 
 ```bash
-# 1. Générer l'APK/AAB
+# 1. Créer le keystore une fois (hors du dépôt)
+keytool -genkey -v -keystore ~/keystores/lvlmind-release.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 -alias lvlmind_key
+
+# 2. Copier le modèle et renseigner les mots de passe
+cp android/key.properties.example android/key.properties
+# Éditer android/key.properties (storeFile, storePassword, keyAlias, keyPassword)
+# android/key.properties et le keystore ne sont pas versionnés.
+
+# 3. Construire l'AAB : Gradle signe avec la clé déclarée
 flutter build appbundle --release
 
-# 2. Signer l'APK
-jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 \
-  -keystore ~/.android/release-key.jks \
-  build/app/outputs/bundle/release/app-release.aab alias_name
+# Sans android/key.properties, le build release s'arrête avec un message clair.
 
-# 3. Télécharger sur Google Play Console
+# 4. Télécharger sur Google Play Console
 # Suivre: https://developer.android.com/studio/publish
 
-# 4. Déployer en BETA d'abord
+# 5. Déployer en BETA d'abord
 # Settings → Release → Internal Testing → Upload APK → Review & Deploy
 ```
+
+Identifiant de l'application : `com.lvlmind.app`.
 
 ### Déploiement sur TestFlight (iOS)
 
@@ -484,6 +492,8 @@ flutter build ios --release
 
 # 2. Archiver dans Xcode
 open ios/Runner.xcworkspace
+# Sélectionner l'équipe Apple dans Runner → Signing & Capabilities
+# (bundle id : com.lvlmind.app)
 
 # 3. Product → Archive → Upload
 
