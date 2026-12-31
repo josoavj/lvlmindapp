@@ -192,49 +192,6 @@ cmd_build() {
     log_success "All builds completed successfully"
 }
 
-# Command: sign
-cmd_sign() {
-    local APK_PATH=$1
-    local KEYSTORE_PATH="${HOME}/.android/release-key.jks"
-    local KEY_ALIAS="lvlmind_key"
-    
-    if [ -z "$APK_PATH" ]; then
-        APK_PATH="build/app/outputs/flutter-app.apk"
-    fi
-    
-    if [ ! -f "$APK_PATH" ]; then
-        log_error "APK not found: $APK_PATH"
-    fi
-    
-    print_header "Signing APK"
-    
-    if [ ! -f "$KEYSTORE_PATH" ]; then
-        log_warning "Keystore not found. Creating new keystore..."
-        keytool -genkey -v -keystore "$KEYSTORE_PATH" \
-            -keyalg RSA -keysize 2048 \
-            -validity 10000 \
-            -alias "$KEY_ALIAS"
-    fi
-    
-    log_info "Signing APK with keystore..."
-    jarsigner -verbose \
-        -sigalg SHA256withRSA \
-        -digestalg SHA-256 \
-        -keystore "$KEYSTORE_PATH" \
-        "$APK_PATH" \
-        "$KEY_ALIAS"
-    
-    log_success "APK signed successfully"
-    
-    # Optional: Align APK
-    if command -v zipalign &> /dev/null; then
-        log_info "Aligning APK..."
-        OUTPUT_PATH="${APK_PATH%.apk}-aligned.apk"
-        zipalign -v 4 "$APK_PATH" "$OUTPUT_PATH"
-        log_success "APK aligned: $OUTPUT_PATH"
-    fi
-}
-
 # Command: version
 cmd_version() {
     local VERSION=$1
@@ -348,7 +305,6 @@ Commands:
   deps               Install dependencies
   test               Run tests with coverage
   build <version>    Build APK, AAB, and iOS
-  sign [apk-path]    Sign APK with keystore
   version <version>  Update version numbers
   tag <version>      Create git tag
   status             Show release status
@@ -361,7 +317,6 @@ Examples:
   ./release.sh deps
   ./release.sh test
   ./release.sh build 1.0.0-beta.2
-  ./release.sh sign build/app/outputs/flutter-app.apk
   ./release.sh version 1.0.0-beta.2
   ./release.sh tag 1.0.0-beta.2
   ./release.sh status
@@ -373,16 +328,15 @@ Full Release Workflow:
   3. ./release.sh deps           # Get dependencies
   4. ./release.sh test           # Run tests
   5. ./release.sh version 1.0.0  # Update version
-  6. ./release.sh build 1.0.0    # Build all platforms
-  7. ./release.sh sign           # Sign APK
-  8. ./release.sh tag 1.0.0      # Create tag
+  6. ./release.sh build 1.0.0    # Build all platforms (signed by Gradle)
+  7. ./release.sh tag 1.0.0      # Create tag
 
 Notes:
 
   - Version format: MAJOR.MINOR.PATCH[-PRERELEASE]
   - Examples: 1.0.0, 1.0.0-beta.1, 1.1.0-rc.1
-  - APK signing requires keystore at ~/.android/release-key.jks
-  - To create keystore: keytool -genkey -v -keystore ~/.android/release-key.jks ...
+  - Android release signing uses android/key.properties (see android/key.properties.example)
+  - See docs/RELEASE_GUIDE.md for the keystore setup
 
 Resources:
 
@@ -416,9 +370,6 @@ main() {
             ;;
         build)
             cmd_build "$@"
-            ;;
-        sign)
-            cmd_sign "$@"
             ;;
         version)
             cmd_version "$@"
