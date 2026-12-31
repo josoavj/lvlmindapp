@@ -1,6 +1,6 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
+    id "org.jetbrains.kotlin.android"
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -9,6 +9,26 @@ def localPropertiesFile = rootProject.file('local.properties')
 if (localPropertiesFile.exists()) {
     localPropertiesFile.withReader('UTF-8') { reader ->
         localProperties.load(reader)
+    }
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withReader('UTF-8') { reader ->
+        keystoreProperties.load(reader)
+    }
+}
+
+// Fail release builds early when no signing key is configured.
+gradle.taskGraph.whenReady { graph ->
+    def releaseRequested = graph.allTasks.find { task ->
+        task.name.toLowerCase().contains('release')
+    }
+    if (releaseRequested != null && !keystorePropertiesFile.exists()) {
+        throw new GradleException(
+            "android/key.properties is missing. See docs/RELEASE_GUIDE.md to configure release signing."
+        )
     }
 }
 
@@ -23,7 +43,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.example.lvlmindbeta"
+    namespace "com.lvlmind.app"
     compileSdkVersion flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion
 
@@ -41,16 +61,29 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.example.lvlmindbeta"
+        applicationId "com.lvlmind.app"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
 
+    signingConfigs {
+        if (keystorePropertiesFile.exists()) {
+            release {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig signingConfigs.debug
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
