@@ -308,7 +308,7 @@ adb install build/app/outputs/flutter-app.apk
 
 ```bash
 keytool -genkey -v -keystore \
-  ~/.android/release-key.jks \
+  ~/keystores/lvlmind-release.jks \
   -keyalg RSA -keysize 2048 \
   -validity 10000 \
   -alias lvlmind_key
@@ -321,31 +321,38 @@ keytool -genkey -v -keystore \
 # Code pays: MG
 ```
 
-**Signer l'APK**
+**Configurer la signature Gradle**
 
 ```bash
-jarsigner -verbose \
-  -sigalg SHA256withRSA \
-  -digestalg SHA-256 \
-  -keystore ~/.android/release-key.jks \
-  build/app/outputs/flutter-app.apk \
-  lvlmind_key
-
-# Entrer le mot de passe
+cp android/key.properties.example android/key.properties
 ```
 
-**Aligner l'APK (optionnel mais recommandé)**
+Renseigner `android/key.properties` :
+
+```properties
+storePassword=<mot de passe du keystore>
+keyPassword=<mot de passe de la clé>
+keyAlias=lvlmind_key
+storeFile=/chemin/absolu/vers/lvlmind-release.jks
+```
+
+`android/key.properties` et le keystore sont ignorés par Git. Ne les partagez pas.
+
+**Construire l'APK/AAB signé**
 
 ```bash
-zipalign -v 4 \
-  build/app/outputs/flutter-app.apk \
-  build/app/outputs/lvlmind-1.0.0-beta.2.apk
+flutter build apk --release
+flutter build appbundle --release
 ```
+
+Gradle signe avec la clé déclarée dans `android/key.properties`. Sans ce fichier, le build release s'arrête avec un message clair. `jarsigner` et `zipalign` ne sont plus nécessaires.
 
 #### iOS Signing
 
-- Utiliser Xcode (automatique avec certificat)
-- Ou utiliser fastlane (avancé)
+- Identifiant : `com.lvlmind.app`
+- Ouvrir `ios/Runner.xcworkspace` dans Xcode
+- Choisir votre Team Apple dans Runner → Signing & Capabilities (signature automatique)
+- Le `Podfile` cible iOS 13.0 minimum
 
 ### Étape 4: Créer la Release sur GitHub
 
@@ -601,8 +608,7 @@ flutter build ios --release      # iOS
 
 # Signing
 keytool                # Create keys
-jarsigner              # Sign APKs
-zipalign               # Optimize APK
+# Signature Android : via Gradle et android/key.properties
 
 # Version Management
 git tag -l             # List tags
@@ -782,9 +788,8 @@ flutter build apk --release
 flutter build appbundle --release
 flutter build ios --release
 
-# Signer les fichiers
-jarsigner -keystore ~/.android/release-key.jks \
-  build/app/outputs/flutter-app.apk lvlmind_key
+# La signature Android utilise android/key.properties (voir Étape 3).
+# Les APK/AAB sont déjà signés par Gradle.
 ```
 
 ### Jour 11: Tests
