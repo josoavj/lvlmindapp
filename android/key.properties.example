@@ -1,0 +1,6 @@
+# Copier ce fichier vers android/key.properties et renseigner les valeurs.
+# Ne jamais committer android/key.properties ni le keystore.
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=lvlmind_key
+storeFile=/chemin/absolu/vers/release-key.jks
