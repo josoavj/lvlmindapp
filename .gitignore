@@ -44,7 +44,6 @@ app.*.map.json
 /android/app/release
 /windows/
 /linux/
-/ios/
 
 
 # Ignore Gradle project-specific cache directory
